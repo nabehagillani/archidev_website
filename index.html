@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Archidev — Design, Build, Analyze, Grow</title>
+<meta name="description" content="Archidev is a digital services studio: web design, web development, WordPress, graphic design, data analysis, and lead generation.">
+<link rel="icon" href="images/logo.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="site-header">
+    <nav class="nav">
+        <a href="index.html" class="brand">
+            <img src="images/logo.png" alt="Archidev logo">
+            Archidev
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-cta">
+            <a href="contact.html" class="btn btn-primary">Start a project</a>
+            <button class="nav-toggle" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+</header>
+
+<!-- ===== HERO ===== -->
+<section style="padding-top: 72px; padding-bottom: 60px; position: relative; overflow: hidden;">
+    <div class="blueprint-grid"></div>
+    <div class="glow-blob" style="width: 320px; height: 320px; background: var(--copper); top: -60px; right: 10%;"></div>
+    <div class="glow-blob" style="width: 260px; height: 260px; background: var(--steel); bottom: -80px; left: 5%; animation-delay: -6s;"></div>
+    <div class="wrap grid-hero" style="gap: 40px; position: relative; z-index: 1;">
+        <div>
+            <div class="eyebrow hero-in" style="animation-delay: 0.05s;">Web &middot; WordPress &middot; Design &middot; Data &middot; Leads</div>
+            <h1 class="hero-in" style="animation-delay: 0.15s;">Everything you build<br>should point somewhere.</h1>
+            <p class="lead hero-in" style="margin-top: 22px; animation-delay: 0.28s;">
+                Archidev designs and builds your digital presence, then reads the data
+                and finds the customers &mdash; so every page, post, and pixel is working
+                toward the same number: growth.
+            </p>
+            <div class="hero-in" style="display: flex; gap: 16px; margin-top: 36px; flex-wrap: wrap; animation-delay: 0.4s;">
+                <a href="contact.html" class="btn btn-primary">Start a project</a>
+                <a href="services.html" class="btn btn-ghost">See our services</a>
+            </div>
+        </div>
+
+        <div class="hero-art" style="position: relative; height: 340px;">
+            <!-- Signature line-graph motif, echoing the logo's copper growth line -->
+            <svg viewBox="0 0 360 340" width="100%" height="100%" style="overflow: visible;">
+                <defs>
+                    <linearGradient id="fadeLine" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#B87849" stop-opacity="0.15"/>
+                        <stop offset="100%" stop-color="#B87849" stop-opacity="1"/>
+                    </linearGradient>
+                </defs>
+                <path class="line-draw" d="M20,300 C90,290 100,230 150,210 C190,195 200,150 240,120 C270,98 290,80 340,40"
+                      stroke="url(#fadeLine)" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <circle class="node-pop" style="animation-delay: 0.3s;" cx="20" cy="300" r="5" fill="#C7CDD0"/>
+                <circle class="node-pop" style="animation-delay: 0.75s;" cx="150" cy="210" r="6" fill="#9FA8AC"/>
+                <circle class="node-pop" style="animation-delay: 1.3s;" cx="240" cy="120" r="6.5" fill="#B87849"/>
+                <circle class="node-pop node-final" style="animation-delay: 1.9s;" cx="340" cy="40" r="8" fill="#B87849"/>
+                <text class="hero-label" style="animation-delay: 2.1s;" x="345" y="28" font-family="IBM Plex Mono" font-size="13" fill="#2B3A42" font-weight="500">lead won</text>
+                <text class="hero-label" style="animation-delay: 1.5s;" x="245" y="145" font-family="IBM Plex Mono" font-size="11" fill="#58686E">insight found</text>
+                <text class="hero-label" style="animation-delay: 0.95s;" x="155" y="235" font-family="IBM Plex Mono" font-size="11" fill="#58686E">site launched</text>
+                <text class="hero-label" style="animation-delay: 0.5s;" x="25" y="322" font-family="IBM Plex Mono" font-size="11" fill="#58686E">idea</text>
+            </svg>
+        </div>
+    </div>
+</section>
+
+<div class="divider"><div class="line"></div><div class="node"></div><div class="line"></div></div>
+
+<!-- ===== SERVICES OVERVIEW ===== -->
+<section id="services">
+    <div class="wrap">
+        <div class="section-head reveal">
+            <div class="eyebrow">What we do</div>
+            <h2>Six disciplines. One outcome.</h2>
+            <p class="lead" style="margin-top: 14px;">Every service exists to move a real number &mdash; traffic, conversions, or revenue.</p>
+        </div>
+
+        <div class="grid-3 stagger" style="gap: 24px;">
+
+            <div class="reveal service-card" style="background: var(--white); border-radius: var(--radius); padding: 32px; border: 1px solid var(--steel-pale);">
+                <div class="service-num" style="font-family: var(--font-mono); color: var(--copper); font-size: 0.8rem; margin-bottom: 14px;">01</div>
+                <h3>Web Designing</h3>
+                <p style="color: var(--ink-soft); margin-top: 10px; font-size: 0.95rem;">Interfaces built around how your customers actually decide, not just how a template looks.</p>
+            </div>
+
+            <div class="reveal service-card" style="background: var(--white); border-radius: var(--radius); padding: 32px; border: 1px solid var(--steel-pale);">
+                <div class="service-num" style="font-family: var(--font-mono); color: var(--copper); font-size: 0.8rem; margin-bottom: 14px;">02</div>
+                <h3>Web Development</h3>
+                <p style="color: var(--ink-soft); margin-top: 10px; font-size: 0.95rem;">Fast, maintainable builds &mdash; from marketing sites to custom web apps.</p>
+            </div>
+
+            <div class="reveal service-card" style="background: var(--white); border-radius: var(--radius); padding: 32px; border: 1px solid var(--steel-pale);">
+                <div class="service-num" style="font-family: var(--font-mono); color: var(--copper); font-size: 0.8rem; margin-bottom: 14px;">03</div>
+                <h3>WordPress</h3>
+                <p style="color: var(--ink-soft); margin-top: 10px; font-size: 0.95rem;">Custom themes and clean back-ends your team can actually update without calling us.</p>
+            </div>
+
+            <div class="reveal service-card" style="background: var(--white); border-radius: var(--radius); padding: 32px; border: 1px solid var(--steel-pale);">
+                <div class="service-num" style="font-family: var(--font-mono); color: var(--copper); font-size: 0.8rem; margin-bottom: 14px;">04</div>
+                <h3>Graphic Designing</h3>
+                <p style="color: var(--ink-soft); margin-top: 10px; font-size: 0.95rem;">Logos, brand systems, and social creative that stay consistent everywhere they appear.</p>
+            </div>
+
+            <div class="reveal service-card" style="background: var(--white); border-radius: var(--radius); padding: 32px; border: 1px solid var(--steel-pale);">
+                <div class="service-num" style="font-family: var(--font-mono); color: var(--copper); font-size: 0.8rem; margin-bottom: 14px;">05</div>
+                <h3>Data Analysis</h3>
+                <p style="color: var(--ink-soft); margin-top: 10px; font-size: 0.95rem;">Dashboards and reports that tell you what's working before you spend more on what isn't.</p>
+            </div>
+
+            <div class="reveal service-card" style="background: var(--white); border-radius: var(--radius); padding: 32px; border: 1px solid var(--steel-pale);">
+                <div class="service-num" style="font-family: var(--font-mono); color: var(--copper); font-size: 0.8rem; margin-bottom: 14px;">06</div>
+                <h3>Lead Generation</h3>
+                <p style="color: var(--ink-soft); margin-top: 10px; font-size: 0.95rem;">Targeted outreach and funnels that hand your sales team people who are actually ready to talk.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ===== WHY ARCHIDEV ===== -->
+<section class="section-alt">
+    <div class="wrap grid-2" style="gap: 60px; align-items: center;">
+        <div class="reveal">
+            <div class="eyebrow">Why Archidev</div>
+            <h2>One team, the whole funnel.</h2>
+            <p class="lead" style="margin-top: 18px;">
+                Most agencies hand you off between departments. We keep design,
+                development, and data under one roof &mdash; so the site that gets built
+                is the same site the data says will convert, and the leads we generate
+                land on pages actually built to close them.
+            </p>
+        </div>
+        <div class="reveal" style="display: flex; flex-direction: column; gap: 22px;">
+            <div style="display: flex; gap: 18px; align-items: flex-start;">
+                <div style="width: 8px; height: 8px; border-radius: 50%; background: var(--copper); margin-top: 8px; flex-shrink: 0;"></div>
+                <div>
+                    <h4 style="font-size: 1.05rem;">Built and measured together</h4>
+                    <p style="color: var(--ink-soft); font-size: 0.93rem; margin-top: 4px;">Design decisions are checked against real analytics, not guesswork.</p>
+                </div>
+            </div>
+            <div style="display: flex; gap: 18px; align-items: flex-start;">
+                <div style="width: 8px; height: 8px; border-radius: 50%; background: var(--copper); margin-top: 8px; flex-shrink: 0;"></div>
+                <div>
+                    <h4 style="font-size: 1.05rem;">No hand-off gaps</h4>
+                    <p style="color: var(--ink-soft); font-size: 0.93rem; margin-top: 4px;">The people who design your funnel are the same people who fill it.</p>
+                </div>
+            </div>
+            <div style="display: flex; gap: 18px; align-items: flex-start;">
+                <div style="width: 8px; height: 8px; border-radius: 50%; background: var(--copper); margin-top: 8px; flex-shrink: 0;"></div>
+                <div>
+                    <h4 style="font-size: 1.05rem;">Straightforward reporting</h4>
+                    <p style="color: var(--ink-soft); font-size: 0.93rem; margin-top: 4px;">You'll always know exactly what moved the number, and why.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== CTA BANNER ===== -->
+<section>
+    <div class="wrap">
+        <div class="reveal cta-banner" style="background: var(--slate); border-radius: 20px; padding: 64px 48px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px;">
+            <div>
+                <h2 style="color: var(--white); max-width: 480px;">Got an idea worth building properly?</h2>
+                <p style="color: var(--steel-light); margin-top: 10px;">Tell us about it &mdash; we'll reply within one business day.</p>
+            </div>
+            <a href="contact.html" class="btn btn-primary">Start a project</a>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="site-footer">
+    <div class="wrap">
+        <div class="footer-grid">
+            <div>
+                <div class="footer-brand">
+                    <img src="images/logo.png" alt="Archidev logo">
+                    <span>Archidev</span>
+                </div>
+                <p style="max-width: 30ch;">A digital services studio: we design, build, analyze, and generate the leads that make it all worthwhile.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Navigate</h4>
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="services.html">Services</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="footer-col">
+                <h4>Services</h4>
+                <a href="services.html">Web Design</a>
+                <a href="services.html">Web Development</a>
+                <a href="services.html">WordPress</a>
+                <a href="services.html">Data Analysis</a>
+            </div>
+            <div class="footer-col">
+                <h4>Get in touch</h4>
+                <a href="mailto:archidevsystems@gmail.com">archidevsystems@gmail.com</a>
+                <p>+92 300 0000000</p>
+                <div class="social-icons" style="display: flex; gap: 14px; margin-top: 14px;">
+                    <a href="https://x.com/nabe_haha2020" target="_blank" rel="noopener noreferrer" aria-label="Follow on X (Twitter)"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.6 8.7L23.3 22h-6.9l-5.4-6.6L4.8 22H1.7l8.1-9.3L1 2h7l4.9 6.1L18.9 2zm-1.2 18h1.9L7.4 4h-2l12.3 16z"/></svg></a>
+                    <a href="https://www.instagram.com/archidev_studio_/" target="_blank" rel="noopener noreferrer" aria-label="Follow on Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg></a>
+                    <a href="https://www.facebook.com/profile.php?id=61591802944802" target="_blank" rel="noopener noreferrer" aria-label="Follow on Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 22v-8.4h2.8l.4-3.3h-3.2V8.1c0-.95.27-1.6 1.63-1.6h1.74V3.5C16.6 3.4 15.4 3.3 14 3.3c-2.8 0-4.7 1.7-4.7 4.9v2.1H6.5v3.3h2.8V22h4.2z"/></svg></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; 2026 Archidev. All rights reserved.</span>
+            <span>Designed &amp; built by Archidev</span>
+        </div>
+    </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
