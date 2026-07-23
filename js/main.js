@@ -1,5 +1,100 @@
 document.addEventListener('DOMContentLoaded', function () {
 
+    /* ---------- Scroll progress bar ---------- */
+    var progressBar = document.createElement('div');
+    progressBar.id = 'scroll-progress';
+    document.body.appendChild(progressBar);
+    window.addEventListener('scroll', function () {
+        var scrollTop = window.scrollY;
+        var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        var pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        progressBar.style.width = pct + '%';
+    }, { passive: true });
+
+    /* ---------- Magnetic nav indicator ---------- */
+    var navLinksContainer = document.querySelector('.nav-links');
+    if (navLinksContainer) {
+        var indicator = document.createElement('div');
+        indicator.id = 'nav-indicator';
+        navLinksContainer.appendChild(indicator);
+
+        var navAnchors = navLinksContainer.querySelectorAll('a');
+        var activeLink = navLinksContainer.querySelector('a.active');
+
+        function moveIndicatorTo(el) {
+            if (!el) { indicator.classList.remove('visible'); return; }
+            var containerRect = navLinksContainer.getBoundingClientRect();
+            var rect = el.getBoundingClientRect();
+            indicator.style.left = (rect.left - containerRect.left) + 'px';
+            indicator.style.width = rect.width + 'px';
+            indicator.classList.add('visible');
+        }
+
+        // Only enable on desktop widths (indicator math assumes horizontal layout)
+        if (window.matchMedia('(min-width: 861px)').matches) {
+            moveIndicatorTo(activeLink);
+            navAnchors.forEach(function (a) {
+                a.addEventListener('mouseenter', function () { moveIndicatorTo(a); });
+            });
+            navLinksContainer.addEventListener('mouseleave', function () { moveIndicatorTo(activeLink); });
+            window.addEventListener('resize', function () { moveIndicatorTo(document.activeElement && document.activeElement.matches('.nav-links a') ? document.activeElement : activeLink); });
+        }
+    }
+
+    /* ---------- Magnetic buttons (desktop, subtle pull toward cursor) ---------- */
+    if (window.matchMedia('(min-width: 861px)').matches && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        document.querySelectorAll('.btn-primary').forEach(function (btn) {
+            btn.classList.add('btn-magnetic');
+            btn.addEventListener('mousemove', function (e) {
+                var rect = btn.getBoundingClientRect();
+                var x = e.clientX - rect.left - rect.width / 2;
+                var y = e.clientY - rect.top - rect.height / 2;
+                btn.style.transform = 'translate(' + (x * 0.18) + 'px, ' + (y * 0.3) + 'px)';
+            });
+            btn.addEventListener('mouseleave', function () {
+                btn.style.transform = 'translate(0, 0)';
+            });
+        });
+    }
+
+    /* ---------- FAQ accordion ---------- */
+    var faqItems = document.querySelectorAll('.faq-item');
+    faqItems.forEach(function (item) {
+        var question = item.querySelector('.faq-question');
+        if (!question) return;
+        question.addEventListener('click', function () {
+            var wasOpen = item.classList.contains('open');
+            faqItems.forEach(function (i) { i.classList.remove('open'); });
+            if (!wasOpen) item.classList.add('open');
+        });
+    });
+
+    /* ---------- Email links: copy to clipboard (works even without a mail app) ---------- */
+    var emailLinks = document.querySelectorAll('.email-copy');
+    emailLinks.forEach(function (link) {
+        link.addEventListener('click', function (e) {
+            e.preventDefault();
+            var email = link.getAttribute('data-email');
+
+            var showFeedback = function () {
+                var tip = document.createElement('span');
+                tip.textContent = 'Copied!';
+                tip.style.cssText = 'position:absolute; background:#2B3A42; color:#fff; font-size:12px; padding:4px 10px; border-radius:6px; margin-left:10px; white-space:nowrap; z-index:50; font-family:Inter,sans-serif; pointer-events:none;';
+                link.style.position = 'relative';
+                link.appendChild(tip);
+                setTimeout(function () { tip.remove(); }, 1500);
+            };
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(email).then(showFeedback).catch(function () {
+                    window.location.href = 'mailto:' + email;
+                });
+            } else {
+                window.location.href = 'mailto:' + email;
+            }
+        });
+    });
+
     /* ---------- Mobile nav toggle ---------- */
     var toggle = document.querySelector('.nav-toggle');
     var links = document.querySelector('.nav-links');
