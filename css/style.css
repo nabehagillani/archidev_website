@@ -440,6 +440,156 @@ section { padding: 96px 0; }
 /* ---- Dark CTA banner hover ---- */
 .cta-banner { transition: transform 0.4s ease; }
 
+/* ---- Testimonial cards ---- */
+.testimonial-card {
+    transition: transform 0.4s cubic-bezier(.2,.8,.2,1), box-shadow 0.4s ease;
+}
+.testimonial-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(43,58,66,0.1);
+}
+.stars { font-size: 1rem; letter-spacing: 2px; }
+.avatar-initials {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--copper), var(--copper-dark));
+    color: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+}
+
+/* ---- FAQ accordion ---- */
+.faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.faq-item {
+    border-bottom: 1px solid var(--steel-pale);
+}
+.faq-question {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    background: none;
+    border: none;
+    text-align: left;
+    padding: 22px 4px;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--slate);
+    cursor: pointer;
+    transition: color 0.25s ease;
+}
+.faq-question:hover { color: var(--copper); }
+.faq-icon {
+    font-family: var(--font-mono);
+    font-size: 1.3rem;
+    color: var(--copper);
+    flex-shrink: 0;
+    transition: transform 0.35s cubic-bezier(.2,.8,.2,1);
+    line-height: 1;
+}
+.faq-item.open .faq-icon { transform: rotate(45deg); }
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s cubic-bezier(.2,.8,.2,1), padding 0.4s ease;
+}
+.faq-answer p {
+    color: var(--ink-soft);
+    font-size: 0.93rem;
+    padding: 0 4px 22px;
+    line-height: 1.65;
+}
+.faq-item.open .faq-answer { max-height: 300px; }
+
+/* ---- Scroll progress bar ---- */
+#scroll-progress {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    width: 0%;
+    background: linear-gradient(90deg, var(--copper), var(--copper-light));
+    z-index: 1000;
+    transition: width 0.1s ease-out;
+}
+
+/* ---- Magnetic nav indicator ---- */
+.nav-links { position: relative; }
+#nav-indicator {
+    position: absolute;
+    bottom: -6px;
+    height: 2px;
+    background: var(--copper);
+    border-radius: 2px;
+    transition: left 0.35s cubic-bezier(.2,.8,.2,1), width 0.35s cubic-bezier(.2,.8,.2,1), opacity 0.25s ease;
+    opacity: 0;
+    pointer-events: none;
+}
+#nav-indicator.visible { opacity: 1; }
+.nav-links a.active::after { display: none; } /* replaced by JS-driven indicator */
+
+/* ---- Magnetic buttons ---- */
+.btn-magnetic { will-change: transform; }
+
+/* ---- Page fade-in on load (pure CSS - works even if JS is slow/blocked) ---- */
+body {
+    animation: pageFadeIn 0.5s ease forwards;
+}
+@keyframes pageFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* ---- About illustration card ---- */
+.about-img-card > div {
+    transition: transform 0.5s cubic-bezier(.2,.8,.2,1), box-shadow 0.5s ease;
+}
+.about-img-card:hover > div {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 48px rgba(43,58,66,0.14);
+}
+.about-img-card img {
+    transition: transform 0.6s cubic-bezier(.2,.8,.2,1);
+}
+.about-img-card:hover img {
+    transform: scale(1.04);
+}
+
+/* ---- Testimonial decorative quote mark ---- */
+.testimonial-card { position: relative; }
+.testimonial-card::before {
+    content: "\201C";
+    position: absolute;
+    top: 6px; right: 20px;
+    font-family: Georgia, serif;
+    font-size: 4.5rem;
+    line-height: 1;
+    color: var(--steel-pale);
+    z-index: 0;
+    transition: color 0.4s ease;
+}
+.testimonial-card:hover::before { color: var(--copper-light); opacity: 0.5; }
+.testimonial-card > * { position: relative; z-index: 1; }
+
+/* ---- Avatar ring pulse on testimonial hover ---- */
+.avatar-initials { transition: box-shadow 0.4s ease, transform 0.4s ease; }
+.testimonial-card:hover .avatar-initials {
+    box-shadow: 0 0 0 5px rgba(184,120,73,0.18);
+    transform: scale(1.05);
+}
+
+/* ---- Service card icon micro-interaction ---- */
+.service-card svg { transition: transform 0.4s cubic-bezier(.34,1.56,.64,1); }
+.service-card:hover svg { transform: rotate(-8deg) scale(1.12); }
+
 /* ---- Social icons ---- */
 .social-icons a {
     display: inline-flex;
